@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Students · Cedar Grove{% endblock %}
+{% block content %}
+<section class="list-page" aria-labelledby="students-heading">
+  <div class="list-head">
+    <div>
+      <p class="eyebrow">Directory</p>
+      <h1 id="students-heading">Registered <em>students</em></h1>
+      <p class="lede">All saved enrollments, newest first.</p>
+    </div>
+    <a class="button-secondary" href="{{ url_for('register') }}">New registration</a>
+  </div>
+
+  {% if students %}
+  <div class="table-wrap">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th scope="col">Admission #</th>
+          <th scope="col">Student</th>
+          <th scope="col">Last name</th>
+          <th scope="col">Next of kin</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td data-label="Admission #"><code>{{ s.admission_number }}</code></td>
+          <td data-label="Student">{{ s.student_full_name }}</td>
+          <td data-label="Last name">{{ s.student_last_name }}</td>
+          <td data-label="Next of kin">
+            <span class="kin-name">{{ s.kin_full_name }}</span>
+            <span class="kin-first">({{ s.kin_first_name }})</span>
+          </td>
+          <td data-label="Phone"><a href="tel:{{ s.kin_phone }}">{{ s.kin_phone }}</a></td>
+          <td data-label="Registered">{{ s.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">No students registered yet. <a href="{{ url_for('register') }}">Add the first one</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

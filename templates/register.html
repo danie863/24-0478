@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Register · Cedar Grove{% endblock %}
+{% block content %}
+<section class="compose" aria-labelledby="register-heading">
+  <div class="compose-copy">
+    <p class="eyebrow">Student enrollment</p>
+    <h1 id="register-heading">Cedar <em>Grove</em></h1>
+    <p class="lede">Register a student and next of kin in one clear step. Fields marked required must be completed before saving.</p>
+  </div>
+
+  {% if registered %}
+  <div class="success-banner" role="status">
+    <strong>Registration complete.</strong>
+    <span>You can add another student below, or <a href="{{ url_for('students') }}">view the student list</a>.</span>
+  </div>
+  {% endif %}
+
+  <form class="reg-form" method="post" action="{{ url_for('register') }}" novalidate>
+    <fieldset>
+      <legend>Student</legend>
+      <div class="field-grid">
+        <label class="field{% if errors.get('student_full_name') %} has-error{% endif %}">
+          <span>Full name</span>
+          <input type="text" name="student_full_name" value="{{ form.student_full_name }}" autocomplete="name" required>
+          {% if errors.get('student_full_name') %}<span class="error">{{ errors.student_full_name }}</span>{% endif %}
+        </label>
+        <label class="field{% if errors.get('student_last_name') %} has-error{% endif %}">
+          <span>Last name</span>
+          <input type="text" name="student_last_name" value="{{ form.student_last_name }}" autocomplete="family-name" required>
+          {% if errors.get('student_last_name') %}<span class="error">{{ errors.student_last_name }}</span>{% endif %}
+        </label>
+        <label class="field field-wide{% if errors.get('admission_number') %} has-error{% endif %}">
+          <span>Admission number</span>
+          <input type="text" name="admission_number" value="{{ form.admission_number }}" autocomplete="off" required>
+          {% if errors.get('admission_number') %}<span class="error">{{ errors.admission_number }}</span>{% endif %}
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Next of kin</legend>
+      <div class="field-grid">
+        <label class="field{% if errors.get('kin_first_name') %} has-error{% endif %}">
+          <span>First name</span>
+          <input type="text" name="kin_first_name" value="{{ form.kin_first_name }}" autocomplete="given-name" required>
+          {% if errors.get('kin_first_name') %}<span class="error">{{ errors.kin_first_name }}</span>{% endif %}
+        </label>
+        <label class="field{% if errors.get('kin_full_name') %} has-error{% endif %}">
+          <span>Full name</span>
+          <input type="text" name="kin_full_name" value="{{ form.kin_full_name }}" autocomplete="name" required>
+          {% if errors.get('kin_full_name') %}<span class="error">{{ errors.kin_full_name }}</span>{% endif %}
+        </label>
+        <label class="field field-wide{% if errors.get('kin_phone') %} has-error{% endif %}">
+          <span>Phone number</span>
+          <input type="tel" name="kin_phone" value="{{ form.kin_phone }}" autocomplete="tel" placeholder="+254 712 345 678" required>
+          {% if errors.get('kin_phone') %}<span class="error">{{ errors.kin_phone }}</span>{% endif %}
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit">Save registration</button>
+      <a class="text-link" href="{{ url_for('students') }}">View registered students</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
